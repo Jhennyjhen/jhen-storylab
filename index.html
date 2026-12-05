@@ -338,25 +338,32 @@ function generateStory() {
   }
 
   const paragraphs = [
-    opening,
-    idea
-  ];
+  opening,
+  `${idea} ${character} soon discovered that this adventure was far more surprising than expected.`
+];
 
-  if (length === "medium" || length === "long" || length === "extra") {
-    paragraphs.push(journey);
-  }
+if (length === "medium" || length === "long" || length === "extra") {
+  paragraphs.push(
+    `As the journey continued, ${character} encountered unexpected challenges that made the adventure even more exciting.`
+  );
+}
 
-  if (length === "long" || length === "extra") {
-    paragraphs.push(moodChallenge[mood]);
-    paragraphs.push(moodDiscovery[mood]);
-  }
+if (length === "long" || length === "extra") {
+  paragraphs.push(moodChallenge[mood]);
+  paragraphs.push(
+    `${character} followed the clues and slowly uncovered a secret connected to the adventure.`
+  );
+  paragraphs.push(moodDiscovery[mood]);
+}
 
-  if (length === "extra") {
-    paragraphs.push(extraGrowth);
-    paragraphs.push(`A new path opened before ${character}, bringing the promise of another unforgettable adventure.`);
-  }
+if (length === "extra") {
+  paragraphs.push(extraGrowth);
+  paragraphs.push(
+    `With a new understanding, ${character} prepared for the final challenge.`
+  );
+}
 
-  paragraphs.push(endings[ending]);
+paragraphs.push(endings[ending]);
 
   const output = document.getElementById("generatedStory");
   output.innerHTML = "";
