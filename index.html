@@ -453,12 +453,34 @@ const endings = genreEndings[genre] || genreEndings.Fantasy;
   }
 
   
+
 const paragraphs = [
   opening,
   genreDetails[genre] || "An exciting adventure filled with unexpected discoveries.",
   `${idea} ${character} soon discovered that this adventure was far more surprising than expected.`,
   characterDialogues[genre] || `${character} continued the adventure with curiosity and courage.`
 ];
+
+if (length === "medium" || length === "long" || length === "extra") {
+  paragraphs.push(journey);
+  paragraphs.push(`${character} soon realized that something unexpected was changing the course of the adventure.`);
+}
+
+if (length === "long" || length === "extra") {
+  paragraphs.push(moodChallenge[mood]);
+  paragraphs.push(`${character} decided to investigate and discover what was really happening.`);
+  paragraphs.push(moodDiscovery[mood]);
+  paragraphs.push(`${character} finally understood the secret behind the strange events.`);
+}
+
+if (length === "extra") {
+  paragraphs.push(extraGrowth);
+  paragraphs.push(`With courage and determination, ${character} prepared for one final challenge.`);
+  paragraphs.push(`${character} discovered that every experience had led to this important moment.`);
+}
+
+paragraphs.push(endings[ending]);
+
 
   
 
