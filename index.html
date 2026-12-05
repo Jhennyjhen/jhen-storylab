@@ -87,6 +87,34 @@ footer {
     <button onclick="showLibrary()">📚 My Library</button>
   </section>
 
+<section id="ai-generator" class="card hidden">
+  <h2>✨ AI Story Generator</h2>
+
+  <label>Choose Story Genre</label>
+  <select id="aiGenre">
+    <option>Fantasy</option>
+    <option>Adventure</option>
+    <option>Mystery</option>
+    <option>Romance</option>
+    <option>Horror</option>
+    <option>Drama</option>
+  </select>
+
+  <label>Your Story Idea</label>
+  <textarea id="aiIdea" placeholder="Describe your story idea..."></textarea>
+
+  <label>Main Character</label>
+  <input id="aiCharacter" placeholder="Enter character name">
+
+  <button onclick="alert('Your AI generator page is ready! We will connect the AI next.')">
+    ✨ Generate Story
+  </button>
+
+  <button class="back" onclick="showPage('home')">
+    ← Back to Home
+  </button>
+</section>
+
   <section id="editor" class="card hidden">
     <h2>🌷 Create Your Story</h2>
 
@@ -128,12 +156,15 @@ footer {
 <footer>Made with ♡ by Jhen</footer>
 
 <script>
+
 function showPage(page) {
   document.getElementById('home').classList.add('hidden');
   document.getElementById('editor').classList.add('hidden');
   document.getElementById('library').classList.add('hidden');
+  document.getElementById('ai-generator').classList.add('hidden');
   document.getElementById(page).classList.remove('hidden');
 }
+
 
 function saveStory() {
   const title = document.getElementById('title').value.trim();
