@@ -487,9 +487,23 @@ paragraphs.push(endings[ending]);
   const output = document.getElementById("generatedStory");
   output.innerHTML = "";
 
-  const title = document.createElement("h2");
-  title.textContent = `${character}: A ${genre} Story`;
-  output.appendChild(title);
+  
+const title = document.createElement("h2");
+title.textContent = `${character}'s Magical Adventure`;
+title.style.textAlign = "center";
+title.style.color = "#C45B8A";
+title.style.fontFamily = "Georgia, serif";
+title.style.fontSize = "28px";
+title.style.marginBottom = "8px";
+output.appendChild(title);
+
+const subtitle = document.createElement("p");
+subtitle.textContent = `A ${genre} Story`;
+subtitle.style.textAlign = "center";
+subtitle.style.fontStyle = "italic";
+subtitle.style.color = "#A66B86";
+output.appendChild(subtitle);
+
 
   paragraphs.forEach(function(paragraph) {
     const p = document.createElement("p");
