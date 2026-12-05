@@ -326,6 +326,15 @@ if (style === "simple") {
 } 
 
 
+const characterDialogues = {
+  Fantasy: `"Who are you?" ${character} asked. "I am the keeper of this magical kingdom," came the mysterious reply.`,
+  Adventure: `"Are you ready for the journey?" a companion asked. ${character} nodded with excitement.`,
+  Mystery: `"Something doesn't add up," ${character} whispered. "Then we must find the missing clue," a friend replied.`,
+  Romance: `"I never expected this day to become so special," someone said. ${character} smiled.`,
+  Horror: `"Did you hear that?" ${character} whispered. "We should find out what made that sound," came the quiet reply.`,
+  Drama: `"We need to talk about what happened," someone said. ${character} took a deep breath and listened.`
+};
+
   const moodChallenge = {
     magical: "Strange lights and mysterious magic appeared along the way.",
     emotional: "The journey brought difficult feelings, meaningful friendships, and important lessons.",
@@ -400,32 +409,15 @@ const endings = genreEndings[genre] || genreEndings.Fantasy;
     extraGrowth = `Each challenge transformed ${character}, revealing a deeper understanding of courage, friendship, and the choices that shape a life.`;
   }
 
-  const paragraphs = [
+  
+const paragraphs = [
   opening,
-  genreDetails[genre] || "An exciting adventure filled with unexpected discoveries awaited.",
-  `${idea} ${character} soon discovered that this adventure was far more surprising than expected.`
+  genreDetails[genre] || "An exciting adventure filled with unexpected discoveries.",
+  `${idea} ${character} soon discovered that this adventure was far more surprising than expected.`,
+  characterDialogues[genre] || `${character} continued the adventure with curiosity and courage.`
 ];
 
-if (length === "medium" || length === "long" || length === "extra") {
- paragraphs.push(journey); 
-}
-
-if (length === "long" || length === "extra") {
-  paragraphs.push(moodChallenge[mood]);
-  paragraphs.push(
-    `${character} followed the clues and slowly uncovered a secret connected to the adventure.`
-  );
-  paragraphs.push(moodDiscovery[mood]);
-}
-
-if (length === "extra") {
-  paragraphs.push(extraGrowth);
-  paragraphs.push(
-    `With a new understanding, ${character} prepared for the final challenge.`
-  );
-}
-
-paragraphs.push(endings[ending]);
+  
 
   const output = document.getElementById("generatedStory");
   output.innerHTML = "";
