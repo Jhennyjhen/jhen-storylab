@@ -284,15 +284,27 @@ function generateStory() {
     "dark fantasy": "dark fantasy"
   };
 
-  let opening = "";
+  
+let opening = "";
 
-  if (style === "simple") {
-    opening = `${character} began a ${moodName[mood]} adventure.`;
-  } else if (style === "cinematic") {
-    opening = `In a world filled with wonder and mystery, ${character} was about to begin an unforgettable ${moodName[mood]} journey.`;
-  } else {
-    opening = `Beneath the changing skies, surrounded by countless wonders and secrets, ${character} stood at the beginning of a remarkable ${moodName[mood]} adventure.`;
-  }
+const genreOpenings = {
+  Fantasy: `${character} stood before an ancient kingdom where magic, mystery, and forgotten powers awaited.`,
+  Adventure: `It was supposed to be an ordinary day for ${character}, until an unexpected discovery changed everything.`,
+  Mystery: `Nobody knew what had happened, but ${character} was determined to uncover the truth behind the strange events.`,
+  Romance: `Sometimes, life brings unexpected connections, and ${character} was about to discover one that would change everything.`,
+  Horror: `The silence of the abandoned place made ${character} wonder why nobody had dared to return.`,
+  Drama: `Everything seemed normal until ${character} discovered a truth that would change the lives of everyone involved.`
+};
+
+if (style === "simple") {
+  opening = genreOpenings[genre] || `${character} began an unforgettable adventure.`;
+} else if (style === "cinematic") {
+  opening = `In a world filled with possibilities, ${genreOpenings[genre] || `${character} was about to begin an unforgettable journey.`}`;
+} else {
+  opening = `Beneath the changing skies, surrounded by countless wonders and secrets, ${genreOpenings[genre] || `${character} began an extraordinary adventure.`} Every detail seemed to hold a story of its own.`;
+}
+
+    
 
  const genreJourney = {
   Fantasy: `${character} discovered an enchanted world filled with magical creatures, ancient secrets, and extraordinary powers.`,
