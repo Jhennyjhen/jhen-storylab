@@ -460,7 +460,12 @@ const endings = genreEndings[genre] || genreEndings.Fantasy;
     extraGrowth = `Each challenge transformed ${character}, revealing a deeper understanding of courage, friendship, and the choices that shape a life.`;
   }
 
-  
+  const storyOpeners = [
+  `${character} paused for a moment, taking in everything around them.`,
+  `Meanwhile, a new discovery began to change the course of the journey.`,
+  `With every passing moment, the mystery became more interesting.`,
+  `Before long, an unexpected clue appeared.`
+];
 
 const paragraphs = [
   opening,
@@ -472,6 +477,7 @@ const paragraphs = [
 if (length === "medium" || length === "long" || length === "extra") {
   paragraphs.push(journey);
   paragraphs.push(storyTransitions[mood]);
+  paragraphs.push(storyOpeners[0]);
   paragraphs.push(`${character} soon realized that something unexpected was changing the course of the adventure.`);
 }
 
