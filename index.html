@@ -401,6 +401,14 @@ const genreDetails = {
     "dark fantasy": "A forgotten truth emerged from the darkness, changing everything."
   };
 
+const storyTransitions = {
+  magical: `${character} followed the mysterious signs, hoping they would lead to the answer behind the strange discovery.`,
+  emotional: `${character} took a moment to understand what had happened and how it might change everything.`,
+  mysterious: `${character} carefully examined the clues, noticing a connection that had been overlooked before.`,
+  funny: `${character} tried to make sense of the unexpected situation, but another amusing surprise soon appeared.`,
+  "dark fantasy": `${character} continued cautiously, sensing that the hidden secret was connected to something much older.`
+};
+
  const genreEndings = {
   Fantasy: {
     happy: `${character} restored the magic of the kingdom, and a new age of peace began.`,
@@ -463,6 +471,7 @@ const paragraphs = [
 
 if (length === "medium" || length === "long" || length === "extra") {
   paragraphs.push(journey);
+  paragraphs.push(storyTransitions[mood]);
   paragraphs.push(`${character} soon realized that something unexpected was changing the course of the adventure.`);
 }
 
