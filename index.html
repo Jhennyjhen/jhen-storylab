@@ -311,7 +311,13 @@ function generateStory() {
     funny: "Unexpected surprises and amusing mishaps made the adventure unforgettable.",
     "dark fantasy": "Ancient shadows and forgotten secrets made the journey more dangerous and mysterious."
   };
-
+const genreDetails = {
+  Fantasy: "Magical creatures, enchanted places, and ancient powers surrounded the adventure.",
+  Adventure: "Uncharted places, hidden treasures, and exciting discoveries awaited along the way.",
+  Mystery: "Strange clues, hidden messages, and puzzling secrets made every discovery important.",
+  Comedy: "Funny characters, silly accidents, and unexpected jokes made the adventure entertaining.",
+  Horror: "An eerie atmosphere, mysterious sounds, and unexplained events made the journey suspenseful."
+};
   const moodDiscovery = {
     magical: "A hidden power revealed a world of extraordinary possibilities.",
     emotional: "A heartfelt discovery helped everyone understand what truly mattered.",
@@ -339,6 +345,7 @@ function generateStory() {
 
   const paragraphs = [
   opening,
+  genreDetails[genre] || "An exciting adventure filled with unexpected discoveries awaited.",
   `${idea} ${character} soon discovered that this adventure was far more surprising than expected.`
 ];
 
