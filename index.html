@@ -261,71 +261,119 @@ content.style.whiteSpace = "pre-wrap";
     container.appendChild(item);
   });
 }
-  function generateStory() {
+  
+function generateStory() {
   const genre = document.getElementById("aiGenre").value;
-  const idea = document.getElementById("aiIdea").value;
-  const character = document.getElementById("aiCharacter").value;
-const length = document.getElementById("aiLength").value;
-  if (!idea.trim() || !character.trim()) {
+  const idea = document.getElementById("aiIdea").value.trim();
+  const character = document.getElementById("aiCharacter").value.trim();
+  const length = document.getElementById("aiLength").value;
+  const mood = document.getElementById("aiMood").value;
+  const ending = document.getElementById("aiEnding").value;
+  const style = document.getElementById("aiStyle").value;
+
+  if (!idea || !character) {
     alert("Please enter your story idea and main character!");
     return;
   }
 
-  
-    let storyBody = "";
+  const moodName = {
+    magical: "magical",
+    emotional: "emotional",
+    mysterious: "mysterious",
+    funny: "funny",
+    "dark fantasy": "dark fantasy"
+  };
 
-if (length === "short") {
-  storyBody = `
-    <p>${character} discovered something unexpected.</p>
-    <p>${idea}</p>
-    <p>And so, a new adventure began...</p>
-  `;
-} else if (length === "medium") {
-  storyBody = `
-    <p>In a world filled with unexpected adventures, ${character} was about to discover that life would never be the same again.</p>
-    <p>${idea}</p>
-    <p>As the journey continued, unexpected challenges appeared. ${character} had to find courage and discover the truth.</p>
-    <p>And so, a new adventure began...</p>
-  `;
-} else if (length === "long") {
-  storyBody = `
-    <p>In a world filled with mysteries, ${character} was about to begin an unforgettable journey.</p>
-    <p>${idea}</p>
-    <p>Along the way, ${character} encountered unexpected challenges and discovered surprising secrets.</p>
-    <p>With courage and determination, ${character} continued the journey, learning that every choice had consequences.</p>
-    <p>At last, the mystery began to unfold, revealing a truth that would change everything.</p>
-    <p>And so, a new adventure began...</p>
-  `;
-} else {
-  storyBody = `
-    <p>Every great adventure begins with an unexpected discovery. For ${character}, that moment would change everything.</p>
-    <p>${idea}</p>
-    <p>As the journey unfolded, new mysteries appeared and difficult choices had to be made.</p>
-    <p>${character} met unexpected challenges, discovered hidden truths, and learned valuable lessons along the way.</p>
-    <p>But the greatest surprise was still waiting. Everything ${character} believed was about to be questioned.</p>
-    <p>Through courage, patience, and determination, a new path slowly became clear.</p>
-    <p>Finally, the adventure reached its turning point, opening the door to an entirely new beginning.</p>
-    <p>And so, the story continued...</p>
-  `;
-}
+  let opening = "";
 
-const story = `<h2>${character}: A ${genre} Story</h2>${storyBody}`;
-    
-  
-      
-      
-      
-    
-    
-   
-    
-    
-  
+  if (style === "simple") {
+    opening = `${character} began a ${moodName[mood]} adventure.`;
+  } else if (style === "cinematic") {
+    opening = `In a world filled with wonder and mystery, ${character} was about to begin an unforgettable ${moodName[mood]} journey.`;
+  } else {
+    opening = `Beneath the changing skies, surrounded by countless wonders and secrets, ${character} stood at the beginning of a remarkable ${moodName[mood]} adventure.`;
+  }
+
+  let journey = "";
+
+  if (style === "simple") {
+    journey = `${character} continued the journey and faced unexpected challenges.`;
+  } else if (style === "cinematic") {
+    journey = `As the journey unfolded, unexpected events tested ${character}'s courage and determination.`;
+  } else {
+    journey = `With every passing moment, new experiences shaped ${character}'s journey, revealing lessons that would never be forgotten.`;
+  }
+
+  const moodChallenge = {
+    magical: "Strange lights and mysterious magic appeared along the way.",
+    emotional: "The journey brought difficult feelings, meaningful friendships, and important lessons.",
+    mysterious: "Hidden clues and strange discoveries raised more questions than answers.",
+    funny: "Unexpected surprises and amusing mishaps made the adventure unforgettable.",
+    "dark fantasy": "Ancient shadows and forgotten secrets made the journey more dangerous and mysterious."
+  };
+
+  const moodDiscovery = {
+    magical: "A hidden power revealed a world of extraordinary possibilities.",
+    emotional: "A heartfelt discovery helped everyone understand what truly mattered.",
+    mysterious: "A long-hidden secret finally began to reveal itself.",
+    funny: "The biggest mystery turned out to be something nobody had expected.",
+    "dark fantasy": "A forgotten truth emerged from the darkness, changing everything."
+  };
+
+  const endings = {
+    happy: `${character} found hope, happiness, and a wonderful new beginning. And everyone lived happily ever after.`,
+    sad: `${character} learned that not every journey ends as expected, but every moment leaves something meaningful behind.`,
+    "plot twist": `But just when everything seemed settled, an unexpected revelation changed the entire story. Nothing was what it seemed.`,
+    open: `${character} looked toward the unknown horizon. What would happen next? Only time would tell.`
+  };
+
+  let extraGrowth = "";
+
+  if (style === "simple") {
+    extraGrowth = `${character} became stronger and wiser through every experience.`;
+  } else if (style === "cinematic") {
+    extraGrowth = `Through courage and determination, ${character} discovered an inner strength that had been waiting to awaken.`;
+  } else {
+    extraGrowth = `Each challenge transformed ${character}, revealing a deeper understanding of courage, friendship, and the choices that shape a life.`;
+  }
+
+  const paragraphs = [
+    opening,
+    idea
+  ];
+
+  if (length === "medium" || length === "long" || length === "extra") {
+    paragraphs.push(journey);
+  }
+
+  if (length === "long" || length === "extra") {
+    paragraphs.push(moodChallenge[mood]);
+    paragraphs.push(moodDiscovery[mood]);
+  }
+
+  if (length === "extra") {
+    paragraphs.push(extraGrowth);
+    paragraphs.push(`A new path opened before ${character}, bringing the promise of another unforgettable adventure.`);
+  }
+
+  paragraphs.push(endings[ending]);
 
   const output = document.getElementById("generatedStory");
-  output.innerHTML = story;
+  output.innerHTML = "";
+
+  const title = document.createElement("h2");
+  title.textContent = `${character}: A ${genre} Story`;
+  output.appendChild(title);
+
+  paragraphs.forEach(function(paragraph) {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    output.appendChild(p);
+  });
+
   output.classList.remove("hidden");
 }
+
   
 function saveGeneratedStory() {
   const output = document.getElementById("generatedStory");
