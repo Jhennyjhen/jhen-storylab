@@ -106,9 +106,11 @@ footer {
   <label>Main Character</label>
   <input id="aiCharacter" placeholder="Enter character name">
 
-  <button onclick="alert('Your AI generator page is ready! We will connect the AI next.')">
-    ✨ Generate Story
-  </button>
+  <button onclick="generateStory()">
+  ✨ Generate Story
+</button>
+
+<div id="generatedStory" class="story hidden"></div>
 
   <button class="back" onclick="showPage('home')">
     ← Back to Home
