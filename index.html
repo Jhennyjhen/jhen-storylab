@@ -505,14 +505,15 @@ subtitle.style.color = "#A66B86";
 output.appendChild(subtitle);
 
 
-  paragraphs.forEach(function(paragraph) {
-    const p = document.createElement("p");
-    p.textContent = paragraph;
-    output.appendChild(p);
-  });
+  
+paragraphs.forEach(function(paragraph) {
+  const p = document.createElement("p");
+  p.textContent = paragraph;
+  p.style.whiteSpace = "pre-line";
+  p.style.lineHeight = "1.8";
+  output.appendChild(p);
+});
 
-  output.classList.remove("hidden");
-}
 
   
 function saveGeneratedStory() {
