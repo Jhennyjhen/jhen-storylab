@@ -337,12 +337,46 @@ const genreDetails = {
     "dark fantasy": "A forgotten truth emerged from the darkness, changing everything."
   };
 
-  const endings = {
-    happy: `${character} found hope, happiness, and a wonderful new beginning. And everyone lived happily ever after.`,
-    sad: `${character} learned that not every journey ends as expected, but every moment leaves something meaningful behind.`,
-    "plot twist": `But just when everything seemed settled, an unexpected revelation changed the entire story. Nothing was what it seemed.`,
-    open: `${character} looked toward the unknown horizon. What would happen next? Only time would tell.`
-  };
+ const genreEndings = {
+  Fantasy: {
+    happy: `${character} restored the magic of the kingdom, and a new age of peace began.`,
+    sad: `The magic was saved, but ${character} had to say goodbye to a world that would never be the same.`,
+    "plot twist": `The greatest magical power belonged to ${character} all along, but nobody knew why it had been hidden.`,
+    open: `${character} looked toward the enchanted horizon, wondering what other magical secrets remained.`
+  },
+  Adventure: {
+    happy: `${character} completed the journey and discovered that the greatest treasure was the courage gained along the way.`,
+    sad: `The journey ended, but some discoveries came with difficult goodbyes.`,
+    "plot twist": `The treasure was never lost. It had been guiding ${character} toward a completely different discovery.`,
+    open: `${character} found a new path leading beyond the horizon. Another adventure was waiting.`
+  },
+  Mystery: {
+    happy: `${character} uncovered the truth, solved the mystery, and finally brought peace to the forgotten village.`,
+    sad: `The truth was revealed, but the discovery left questions that nobody could easily answer.`,
+    "plot twist": `Just as ${character} solved the mystery, one final clue revealed that the investigation had been part of a much bigger secret.`,
+    open: `${character} closed the diary, but one final unanswered clue remained.`
+  },
+  Romance: {
+    happy: `${character} discovered that meaningful connections could lead to beautiful new beginnings.`,
+    sad: `${character} accepted that some connections change over time, but the memories would always remain meaningful.`,
+    "plot twist": `Just when ${character} thought the story was over, an unexpected message revealed a forgotten connection.`,
+    open: `${character} wondered whether a new beginning was waiting just around the corner.`
+  },
+  Horror: {
+    happy: `${character} escaped the mystery and finally found a safe place, though the strange events were never fully explained.`,
+    sad: `${character} uncovered the truth, but the mystery left a lasting mark on the forgotten place.`,
+    "plot twist": `The mystery seemed solved, until one final discovery suggested that it was never truly over.`,
+    open: `${character} left the strange place behind, but an unexplained sound followed from a distance.`
+  },
+  Drama: {
+    happy: `${character} found understanding, forgiveness, and a chance to begin again.`,
+    sad: `${character} accepted a difficult truth and learned that some life changes cannot be undone.`,
+    "plot twist": `A forgotten truth changed everything ${character} believed about the people closest to them.`,
+    open: `${character} faced the future with unanswered questions and a difficult choice still ahead.`
+  }
+};
+
+const endings = genreEndings[genre] || genreEndings.Fantasy; 
 
   let extraGrowth = "";
 
