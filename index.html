@@ -226,6 +226,33 @@ function showLibrary() {
     item.append(heading, details, description, content);
     container.appendChild(item);
   });
+}function generateStory() {
+  const genre = document.getElementById("aiGenre").value;
+  const idea = document.getElementById("aiIdea").value;
+  const character = document.getElementById("aiCharacter").value;
+
+  if (!idea.trim() || !character.trim()) {
+    alert("Please enter your story idea and main character!");
+    return;
+  }
+
+  const story = `
+    <h2>${character}: A ${genre} Story</h2>
+    <p><strong>Story Idea:</strong> ${idea}</p>
+    <p>
+      In a world filled with unexpected adventures,
+      ${character} was about to discover that life
+      would never be the same again.
+    </p>
+    <p>
+      It all began when ${idea}
+    </p>
+    <p>And so, a new adventure began...</p>
+  `;
+
+  const output = document.getElementById("generatedStory");
+  output.innerHTML = story;
+  output.classList.remove("hidden");
 }
 </script>
 
