@@ -224,6 +224,7 @@ function showLibrary() {
 
     const content = document.createElement('p');
     content.textContent = story.content;
+content.style.whiteSpace = "pre-wrap";
 
     item.append(heading, details, description, content);
     container.appendChild(item);
@@ -276,7 +277,7 @@ function saveGeneratedStory() {
     author: "Jhen StoryLab",
     genre: genre,
     description: idea,
-    content: output.innerHTML
+    content: output.innerText
   });
 
   localStorage.setItem("jhenStories", JSON.stringify(stories));
