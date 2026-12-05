@@ -294,15 +294,25 @@ function generateStory() {
     opening = `Beneath the changing skies, surrounded by countless wonders and secrets, ${character} stood at the beginning of a remarkable ${moodName[mood]} adventure.`;
   }
 
-  let journey = "";
+ const genreJourney = {
+  Fantasy: `${character} discovered an enchanted world filled with magical creatures, ancient secrets, and extraordinary powers.`,
+  Adventure: `${character} traveled through unfamiliar places, facing exciting challenges and discovering hidden wonders.`,
+  Mystery: `${character} began investigating strange clues, determined to uncover the truth behind a puzzling secret.`,
+  Romance: `${character} experienced meaningful moments, unexpected feelings, and connections that slowly changed everything.`,
+  Horror: `${character} entered an unfamiliar place where strange events and unexplained mysteries created an eerie atmosphere.`,
+  Drama: `${character} faced difficult decisions, emotional moments, and relationships that would change the course of the story.`
+};
 
-  if (style === "simple") {
-    journey = `${character} continued the journey and faced unexpected challenges.`;
-  } else if (style === "cinematic") {
-    journey = `As the journey unfolded, unexpected events tested ${character}'s courage and determination.`;
-  } else {
-    journey = `With every passing moment, new experiences shaped ${character}'s journey, revealing lessons that would never be forgotten.`;
-  }
+let journey = "";
+
+if (style === "simple") {
+  journey = `${character} continued the story and faced new experiences.`;
+} else if (style === "cinematic") {
+  journey = genreJourney[genre] || `${character} continued an unforgettable journey filled with unexpected discoveries.`;
+} else {
+  journey = `As the story unfolded, ${genreJourney[genre] || `${character} continued an unforgettable journey filled with unexpected discoveries.`} Every moment brought new challenges and important lessons.`;
+} 
+
 
   const moodChallenge = {
     magical: "Strange lights and mysterious magic appeared along the way.",
