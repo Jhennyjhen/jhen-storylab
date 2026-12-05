@@ -111,7 +111,9 @@ footer {
 </button>
 
 <div id="generatedStory" class="story hidden"></div>
-
+<button onclick="saveGeneratedStory()">
+  💾 Save to My Library
+</button>
   <button class="back" onclick="showPage('home')">
     ← Back to Home
   </button>
@@ -226,7 +228,8 @@ function showLibrary() {
     item.append(heading, details, description, content);
     container.appendChild(item);
   });
-}function generateStory() {
+}
+  function generateStory() {
   const genre = document.getElementById("aiGenre").value;
   const idea = document.getElementById("aiIdea").value;
   const character = document.getElementById("aiCharacter").value;
@@ -254,6 +257,34 @@ function showLibrary() {
   output.innerHTML = story;
   output.classList.remove("hidden");
 }
+  
+function saveGeneratedStory() {
+  const output = document.getElementById("generatedStory");
+  const character = document.getElementById("aiCharacter").value.trim();
+  const genre = document.getElementById("aiGenre").value;
+  const idea = document.getElementById("aiIdea").value.trim();
+
+  if (!output.innerText.trim()) {
+    alert("Please generate a story first!");
+    return;
+  }
+
+  let stories = JSON.parse(localStorage.getItem("jhenStories") || "[]");
+
+  stories.push({
+    title: character + "'s Story",
+    author: "Jhen StoryLab",
+    genre: genre,
+    description: idea,
+    content: output.innerHTML
+  });
+
+  localStorage.setItem("jhenStories", JSON.stringify(stories));
+
+  alert("Your AI story has been saved to My Library! 🌸");
+}
+
+                
 </script>
 
 </body>
