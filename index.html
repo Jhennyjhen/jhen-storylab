@@ -346,9 +346,25 @@ saveDramaMemory();
   const heading = document.createElement("strong");
   heading.textContent = "✨ Jhen StoryLab AI";
 
-  const paragraph = document.createElement("p");
+  
+const paragraph = document.createElement("p");
+
+const lowerMessage = message.toLowerCase();
+
+if (["hi", "hello", "hey"].includes(lowerMessage)) {
   paragraph.textContent =
-    "Thank you for your story request! ❤️ Our AI story assistant is being prepared. Soon, I will help you create story ideas, drama episodes, scenes, and Reels prompts!";
+    "Hello! Welcome to Jhen StoryLab! ✨ What kind of story shall we create today?";
+} else if (
+  lowerMessage.includes("kamusta") ||
+  lowerMessage.includes("kumusta")
+) {
+  paragraph.textContent =
+    "Mabuti naman! 😊 Ikaw, kamusta? Ready na akong tumulong sa story ideas mo!";
+} else {
+  paragraph.textContent =
+    "Thank you for your story request! ❤️ Our AI story assistant is being prepared. Soon, I will help you create story ideas, drama episodes, scenes, and prompts!";
+}
+
 
   reply.append(heading, paragraph);
 chat.appendChild(reply);
