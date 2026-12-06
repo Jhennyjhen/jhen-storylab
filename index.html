@@ -319,6 +319,7 @@ function restoreDramaChat() {
   chat.scrollTop = chat.scrollHeight;
 }
 
+
 function sendDramaMessage() {
   const input = document.getElementById("dramaMessage");
   const chat = document.getElementById("dramaChat");
@@ -349,39 +350,54 @@ function sendDramaMessage() {
   heading.textContent = "✨ Jhen StoryLab AI";
 
   const paragraph = document.createElement("p");
-  const lowerMessage = message.toLowerCase();
+  const lowerMessage = message.toLowerCase().trim();
+  const normalized = lowerMessage.replace(/[!?.,]/g, "");
 
-  if (["hi", "hello", "hey"].includes(lowerMessage)) {
+  if (
+    ["hi", "hello", "hey", "hello there", "hi there"].includes(normalized)
+  ) {
     paragraph.textContent =
       "Hello! Welcome to Jhen StoryLab! ✨ What would you like to talk about today?";
 
   } else if (
-    lowerMessage.includes("kamusta") ||
-    lowerMessage.includes("kumusta")
+    normalized.includes("kamusta") ||
+    normalized.includes("kumusta")
   ) {
     paragraph.textContent =
       "Mabuti naman! 😊 Ikaw, kamusta? Anong maitutulong ko sa iyo today?";
 
-  } else if (lowerMessage.includes("good morning")) {
-    paragraph.textContent =
-      "Good morning! ☀️ Ready na ba tayong gumawa ng something wonderful today?";
-
-  } else if (lowerMessage.includes("good afternoon")) {
-    paragraph.textContent =
-      "Good afternoon! 🌸 Welcome to Jhen StoryLab!";
-
-  } else if (lowerMessage.includes("good evening")) {
-    paragraph.textContent =
-      "Good evening! 🌙 Ano ang maitutulong ko sa iyo?";
-
   } else if (
-    lowerMessage.includes("thank you") ||
-    lowerMessage.includes("salamat")
+    normalized.includes("good morning") ||
+    normalized.includes("magandang umaga")
   ) {
     paragraph.textContent =
-      "You're very welcome! ❤️ I'm happy to help with your ideas!";
+      "Good morning! ☀️ Magandang umaga! Ready na ba tayong gumawa ng something wonderful today?";
 
-  } else if (lowerMessage.includes("help")) {
+  } else if (
+    normalized.includes("good afternoon") ||
+    normalized.includes("magandang hapon")
+  ) {
+    paragraph.textContent =
+      "Good afternoon! 🌸 Magandang hapon! Welcome to Jhen StoryLab!";
+
+  } else if (
+    normalized.includes("good evening") ||
+    normalized.includes("magandang gabi")
+  ) {
+    paragraph.textContent =
+      "Good evening! 🌙 Magandang gabi! Ano ang maitutulong ko sa iyo?";
+
+  } else if (
+    normalized.includes("thank you") ||
+    normalized.includes("salamat")
+  ) {
+    paragraph.textContent =
+      "You're very welcome! ❤️ Walang anuman! I'm happy to help!";
+
+  } else if (
+    normalized.includes("help") ||
+    normalized.includes("tulungan")
+  ) {
     paragraph.textContent =
       "Of course! 😊 I can help with stories, drama series, characters, image prompts, video prompts, captions, and many other creative projects!";
 
@@ -401,6 +417,7 @@ function sendDramaMessage() {
   saveDramaMemory();
   chat.scrollTop = chat.scrollHeight;
 }
+
 
 
 function generateStory() {
