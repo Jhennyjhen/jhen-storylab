@@ -277,6 +277,29 @@ content.style.whiteSpace = "pre-wrap";
   });
 }
   
+// Jhen StoryLab Conversation Memory
+
+let dramaConversation = [];
+
+function saveDramaMemory() {
+  localStorage.setItem(
+    "jhenDramaMemory",
+    JSON.stringify(dramaConversation)
+  );
+}
+
+function loadDramaMemory() {
+  const saved = localStorage.getItem("jhenDramaMemory");
+
+  if (saved) {
+    try {
+      dramaConversation = JSON.parse(saved);
+    } catch (error) {
+      dramaConversation = [];
+    }
+  }
+}
+
 function sendDramaMessage() {
   const input = document.getElementById("dramaMessage");
   const chat = document.getElementById("dramaChat");
