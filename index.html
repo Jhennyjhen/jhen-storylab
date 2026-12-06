@@ -466,7 +466,11 @@ const endings = genreEndings[genre] || genreEndings.Fantasy;
   `With every passing moment, the mystery became more interesting.`,
   `Before long, an unexpected clue appeared.`
 ];
-
+const styleReactions = {
+  simple: `${character} looked around carefully and continued the journey.`,
+  cinematic: `A sudden silence filled the air as ${character} slowly turned toward the mysterious sound.`,
+  descriptive: `A gentle breeze moved through the air as ${character} paused, carefully observing every little detail.`
+};
 const paragraphs = [
   opening,
   genreDetails[genre] || "An exciting adventure filled with unexpected discoveries.",
@@ -478,6 +482,7 @@ if (length === "medium" || length === "long" || length === "extra") {
   paragraphs.push(journey);
   paragraphs.push(storyTransitions[mood]);
   paragraphs.push(storyOpeners[0]);
+  paragraphs.push(styleReactions[style]);
   paragraphs.push(`As the journey continued, a new discovery began to change everything.`);
 }
 
