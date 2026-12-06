@@ -298,8 +298,26 @@ function loadDramaMemory() {
       dramaConversation = [];
     }
   }
+    return dramaConversation;
 }
+function restoreDramaChat() {
+  const chat = document.getElementById("dramaChat");
 
+  dramaConversation = loadDramaMemory();
+
+  dramaConversation.forEach(message => {
+    const bubble = document.createElement("div");
+
+    bubble.className =
+      message.role === "user" ? "user-message" : "ai-message";
+
+    bubble.textContent = message.content;
+
+    chat.appendChild(bubble);
+  });
+
+  chat.scrollTop = chat.scrollHeight;
+}
 function sendDramaMessage() {
   const input = document.getElementById("dramaMessage");
   const chat = document.getElementById("dramaChat");
@@ -658,7 +676,9 @@ function saveGeneratedStory() {
 
   alert("Your AI story has been saved to My Library! 🌸");
 }
-
+document.addEventListener("DOMContentLoaded", function() {
+  restoreDramaChat();
+});
                 
 </script>
 
