@@ -376,7 +376,25 @@ const characterDialogues = {
 
 "Then let's begin."`
 };
+const styleDialogues = {
+  simple: `"What happened?" ${character} asked.
 
+"Something unexpected," a companion replied.
+
+"Then let's find out what it means."`,
+
+  cinematic: `"What was that?" ${character} whispered, turning toward the mysterious sound.
+
+"We may be closer to the truth than we think," a companion replied.
+
+"Then there's no turning back now."`,
+
+  descriptive: `"Something feels different about this place," ${character} said softly, studying the surroundings.
+
+"Perhaps it is trying to reveal something important," a companion replied.
+
+${character} paused thoughtfully. "Then we should pay attention to every little detail."`
+};
 
   const moodChallenge = {
     magical: "Strange lights and mysterious magic appeared along the way.",
@@ -475,7 +493,7 @@ const paragraphs = [
   opening,
   genreDetails[genre] || "An exciting adventure filled with unexpected discoveries.",
   `${idea} ${character} soon discovered that this adventure was far more surprising than expected.`,
-  characterDialogues[genre] || `${character} continued the adventure with curiosity and courage.`
+  styleDialogues[style] || characterDialogues[genre] || `${character} continued the adventure with curiosity and courage.`
 ];
 
 if (length === "medium" || length === "long" || length === "extra") {
@@ -500,10 +518,6 @@ if (length === "extra") {
 }
 
 paragraphs.push(endings[ending]);
-
-
-  
-
   const output = document.getElementById("generatedStory");
   output.innerHTML = "";
 
