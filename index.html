@@ -87,68 +87,49 @@ footer {
     <button onclick="showLibrary()">📚 My Library</button>
   </section>
 
+
 <section id="ai-generator" class="card hidden">
-  <h2>✨ AI Story Generator</h2>
 
-  <label>Choose Story Genre</label>
-  <select id="aiGenre">
-    <option>Fantasy</option>
-    <option>Adventure</option>
-    <option>Mystery</option>
-    <option>Romance</option>
-    <option>Horror</option>
-    <option>Drama</option>
-  </select>
+  <h2>🎬 Jhen StoryLab</h2>
+  <h3>Your AI Drama Story Assistant</h3>
 
-  <label>Your Story Idea</label>
-  <textarea id="aiIdea" placeholder="Describe your story idea..."></textarea>
-<label>Choose Story Length</label>
-<select id="aiLength">
-  <option value="short">Short Story</option>
-  <option value="medium" selected>Medium Story</option>
-  <option value="long">Long Story</option>
-  <option value="extra">Extra Long Story</option>
-</select>
+  <div id="dramaChat" class="story">
 
-<label>Choose Story Mood</label>
-<select id="aiMood">
-  <option value="magical">Magical</option>
-  <option value="emotional">Emotional</option>
-  <option value="mysterious">Mysterious</option>
-  <option value="funny">Funny</option>
-  <option value="dark fantasy">Dark Fantasy</option>
-</select>
+    <div class="ai-message">
+      <strong>✨ Jhen StoryLab AI</strong>
+      <p>
+        Hello! Welcome to Jhen StoryLab!
 
-<label>Choose Story Ending</label>
-<select id="aiEnding">
-  <option value="happy">Happy Ending</option>
-  <option value="sad">Sad Ending</option>
-  <option value="plot twist">Plot Twist</option>
-  <option value="open">Open Ending</option>
-</select>
+        Tell me what kind of story you want to create.
+        I can help you find story ideas, create drama
+        series, and prepare scenes for your AI Reels!
+      </p>
+    </div>
 
-<label>Choose Narration Style</label>
-<select id="aiStyle">
-  <option value="simple">Simple</option>
-  <option value="cinematic">Cinematic</option>
-  <option value="descriptive">Descriptive</option>
-</select>
+  </div>
 
-  <label>Main Character</label>
-  <input id="aiCharacter" placeholder="Enter character name">
+  <label>Your Message</label>
 
-  <button onclick="generateStory()">
-  ✨ Generate Story
-</button>
+  <textarea
+    id="dramaMessage"
+    placeholder="Hi buddy! Can you make a story about a poor girl?"
+    rows="5">
+  </textarea>
 
-<div id="generatedStory" class="story hidden"></div>
-<button onclick="saveGeneratedStory()">
-  💾 Save to My Library
-</button>
+  <button type="button" disabled>
+    ✨ Send Message
+  </button>
+
+  <p style="text-align:center;">
+    <small>AI connection coming next...</small>
+  </p>
+
   <button class="back" onclick="showPage('home')">
     ← Back to Home
   </button>
+
 </section>
+
 
   <section id="editor" class="card hidden">
     <h2>🌷 Create Your Story</h2>
