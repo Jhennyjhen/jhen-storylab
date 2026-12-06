@@ -314,7 +314,12 @@ function sendDramaMessage() {
   userMessage.className = "user-message";
   userMessage.textContent = message;
   chat.appendChild(userMessage);
+dramaConversation.push({
+  role: "user",
+  content: message
+});
 
+saveDramaMemory();
   input.value = "";
 
   const reply = document.createElement("div");
@@ -328,8 +333,15 @@ function sendDramaMessage() {
     "Thank you for your story request! ❤️ Our AI story assistant is being prepared. Soon, I will help you create story ideas, drama episodes, scenes, and Reels prompts!";
 
   reply.append(heading, paragraph);
-  chat.appendChild(reply);
-  chat.scrollTop = chat.scrollHeight;
+chat.appendChild(reply);
+
+dramaConversation.push({
+  role: "assistant",
+  content: paragraph.textContent
+});
+
+saveDramaMemory();
+    chat.scrollTop = chat.scrollHeight;
 }
 
 function generateStory() {
