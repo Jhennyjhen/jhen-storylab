@@ -116,9 +116,9 @@ footer {
     rows="5">
   </textarea>
 
-  <button type="button" disabled>
-    ✨ Send Message
-  </button>
+  <button type="button" onclick="sendDramaMessage()">
+  ✨ Send Message
+</button>
 
   <p style="text-align:center;">
     <small>AI connection coming next...</small>
@@ -243,6 +243,37 @@ content.style.whiteSpace = "pre-wrap";
   });
 }
   
+function sendDramaMessage() {
+  const input = document.getElementById("dramaMessage");
+  const chat = document.getElementById("dramaChat");
+  const message = input.value.trim();
+
+  if (!message) {
+    alert("Please enter your story request!");
+    return;
+  }
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "user-message";
+  userMessage.textContent = message;
+  chat.appendChild(userMessage);
+
+  input.value = "";
+
+  const reply = document.createElement("div");
+  reply.className = "ai-message";
+
+  const heading = document.createElement("strong");
+  heading.textContent = "✨ Jhen StoryLab AI";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent =
+    "Thank you for your story request! ❤️ Our AI story assistant is being prepared. Soon, I will help you create story ideas, drama episodes, scenes, and Reels prompts!";
+
+  reply.append(heading, paragraph);
+  chat.appendChild(reply);
+}
+
 function generateStory() {
   const genre = document.getElementById("aiGenre").value;
   const idea = document.getElementById("aiIdea").value.trim();
