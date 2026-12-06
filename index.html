@@ -306,6 +306,7 @@ function sendDramaMessage() {
 
   reply.append(heading, paragraph);
   chat.appendChild(reply);
+  chat.scrollTop = chat.scrollHeight;
 }
 
 function generateStory() {
