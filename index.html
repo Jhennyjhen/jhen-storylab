@@ -127,20 +127,36 @@ footer {
   <h2>🎬 Jhen StoryLab</h2>
   <h3>Your AI Story & Content Creation Assistant</h3>
 
-  <div id="dramaChat" class="story">
+  
+<div class="chat-controls">
 
-    <div class="ai-message">
-      <strong>✨ Jhen StoryLab AI</strong>
-      <p>
-        Hello! Welcome to Jhen StoryLab!
+  <button type="button" onclick="createNewDramaChat()">
+    ＋ New Chat
+  </button>
 
-        Tell me what kind of story you want to create.
-        I can help you find story ideas, create drama
-        series, and prepare scenes for your AI Reels!
-      </p>
-    </div>
+</div>
 
+<div class="chat-history">
+  <h3>💬 Chat History</h3>
+  <div id="chatHistoryList"></div>
+</div>
+
+<div id="dramaChat" class="story">
+
+  <div class="ai-message">
+    <strong>✨ Jhen StoryLab AI</strong>
+    <p>
+      Hello! Welcome to Jhen StoryLab!
+
+      Tell me what kind of story you want to create.
+      I can help you find story ideas, create drama
+      series, and prepare content for TikTok, YouTube,
+      Facebook, and more!
+    </p>
   </div>
+
+</div>
+
 
   <label>Your Message</label>
 
@@ -394,8 +410,9 @@ function createNewDramaChat() {
   activeDramaChatId = newChat.id;
   dramaConversation = [];
 
-  saveDramaMemory();
+    saveDramaMemory();
   restoreDramaChat();
+  renderChatHistory();
 }
 
 function switchDramaChat(chatId) {
@@ -412,6 +429,7 @@ function switchDramaChat(chatId) {
 
   restoreDramaChat();
 }
+
 
 function restoreDramaChat() {
   const chat = document.getElementById("dramaChat");
@@ -446,11 +464,53 @@ function restoreDramaChat() {
   });
 
   chat.scrollTop = chat.scrollHeight;
+
+  // Update Chat History
+  renderChatHistory();
+}
+
+function renderChatHistory() {
+  const historyList = document.getElementById("chatHistoryList");
+
+  if (!historyList) return;
+
+  historyList.innerHTML = "";
+
+  dramaConversations
+    .slice()
+    .reverse()
+    .forEach(chat => {
+      const item = document.createElement("button");
+
+      item.type = "button";
+      item.textContent = chat.title || "New Chat";
+
+      item.style.display = "block";
+      item.style.width = "100%";
+      item.style.marginBottom = "8px";
+      item.style.textAlign = "left";
+      item.style.padding = "10px";
+      item.style.borderRadius = "10px";
+      item.style.border = "1px solid #e8c5d5";
+      item.style.background =
+        chat.id === activeDramaChatId ? "#f8d9e8" : "#ffffff";
+      item.style.color = "#773b59";
+
+      item.addEventListener("click", function() {
+        switchDramaChat(chat.id);
+      });
+
+      historyList.appendChild(item);
+    });
 }
 
 
 
 
+
+
+
+// Send Message and Automatic Chat Titles
 
 function sendDramaMessage() {
   const input = document.getElementById("dramaMessage");
@@ -460,6 +520,18 @@ function sendDramaMessage() {
   if (!message) {
     alert("Please enter your message!");
     return;
+  }
+
+  // Set title from the first user message
+  const activeChat = dramaConversations.find(
+    item => item.id === activeDramaChatId
+  );
+
+  if (activeChat && activeChat.messages.length === 0) {
+    activeChat.title =
+      message.length > 35
+        ? message.substring(0, 35) + "..."
+        : message;
   }
 
   const userMessage = document.createElement("div");
@@ -473,6 +545,8 @@ function sendDramaMessage() {
   });
 
   saveDramaMemory();
+  renderChatHistory();
+
   input.value = "";
 
   const reply = document.createElement("div");
@@ -548,6 +622,7 @@ function sendDramaMessage() {
 
   saveDramaMemory();
   chat.scrollTop = chat.scrollHeight;
+  renderChatHistory();
 }
 
 
