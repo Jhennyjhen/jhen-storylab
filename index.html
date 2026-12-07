@@ -469,6 +469,7 @@ function restoreDramaChat() {
   renderChatHistory();
 }
 
+
 function renderChatHistory() {
   const historyList = document.getElementById("chatHistoryList");
 
@@ -480,36 +481,119 @@ function renderChatHistory() {
     .slice()
     .reverse()
     .forEach(chat => {
-      const item = document.createElement("button");
+      const row = document.createElement("div");
 
-      item.type = "button";
-      item.textContent = chat.title || "New Chat";
+      row.style.display = "flex";
+      row.style.alignItems = "center";
+      row.style.gap = "5px";
+      row.style.marginBottom = "8px";
 
-      item.style.display = "block";
-      item.style.width = "100%";
-      item.style.marginBottom = "8px";
-      item.style.textAlign = "left";
-      item.style.padding = "10px";
-      item.style.borderRadius = "10px";
-      item.style.border = "1px solid #e8c5d5";
-      item.style.background =
+      const openButton = document.createElement("button");
+      openButton.type = "button";
+      openButton.textContent = chat.title || "New Chat";
+      openButton.style.flex = "1";
+      openButton.style.minWidth = "0";
+      openButton.style.padding = "10px";
+      openButton.style.textAlign = "left";
+      openButton.style.borderRadius = "10px";
+      openButton.style.border = "1px solid #e8c5d5";
+      openButton.style.background =
         chat.id === activeDramaChatId ? "#f8d9e8" : "#ffffff";
-      item.style.color = "#773b59";
+      openButton.style.color = "#773b59";
 
-      item.addEventListener("click", function() {
+      openButton.addEventListener("click", function() {
         switchDramaChat(chat.id);
       });
 
-      historyList.appendChild(item);
+      const renameButton = document.createElement("button");
+      renameButton.type = "button";
+      renameButton.textContent = "✏️";
+      renameButton.title = "Rename Chat";
+
+      renameButton.addEventListener("click", function() {
+        renameDramaChat(chat.id);
+      });
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.textContent = "🗑️";
+      deleteButton.title = "Delete Chat";
+
+      deleteButton.addEventListener("click", function() {
+        deleteDramaChat(chat.id);
+      });
+
+      row.append(openButton, renameButton, deleteButton);
+      historyList.appendChild(row);
     });
 }
 
+function renameDramaChat(chatId) {
+  const selectedChat = dramaConversations.find(
+    chat => chat.id === chatId
+  );
 
+  if (!selectedChat) return;
 
+  const newTitle = prompt(
+    "Enter a new chat name:",
+    selectedChat.title || "New Chat"
+  );
 
+  if (newTitle === null || !newTitle.trim()) return;
 
+  selectedChat.title = newTitle.trim();
 
+  saveDramaMemory();
+  renderChatHistory();
+}
 
+function deleteDramaChat(chatId) {
+  const selectedChat = dramaConversations.find(
+    chat => chat.id === chatId
+  );
+
+  if (!selectedChat) return;
+
+  const confirmed = confirm(
+    "Are you sure you want to delete this conversation?"
+  );
+
+  if (!confirmed) return;
+
+  dramaConversations = dramaConversations.filter(
+    chat => chat.id !== chatId
+  );
+
+  if (activeDramaChatId === chatId) {
+    if (dramaConversations.length > 0) {
+      const latestChat =
+        dramaConversations[dramaConversations.length - 1];
+
+      activeDramaChatId = latestChat.id;
+      dramaConversation = latestChat.messages || [];
+    } else {
+      const newChat = {
+        id: "chat-" + Date.now() + "-" +
+          Math.random().toString(36).slice(2, 7),
+        title: "New Chat",
+        messages: [],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      dramaConversations.push(newChat);
+      activeDramaChatId = newChat.id;
+      dramaConversation = [];
+    }
+  }
+
+  saveDramaMemory();
+  restoreDramaChat();
+  renderChatHistory();
+}
+
+  
 // Send Message and Automatic Chat Titles
 
 function sendDramaMessage() {
