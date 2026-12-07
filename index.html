@@ -277,33 +277,162 @@ content.style.whiteSpace = "pre-wrap";
   });
 }
   
-// Jhen StoryLab Conversation Memory
 
+// Jhen StoryLab Multiple Chat Memory
+
+let dramaConversations = [];
+let activeDramaChatId = null;
 let dramaConversation = [];
 
 function saveDramaMemory() {
+  let activeChat = dramaConversations.find(
+    chat => chat.id === activeDramaChatId
+  );
+
+  // Create a chat if none exists
+  if (!activeChat) {
+    activeChat = {
+      id: "chat-" + Date.now() + "-" +
+        Math.random().toString(36).slice(2, 7),
+      title: "New Chat",
+      messages: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    dramaConversations.push(activeChat);
+    activeDramaChatId = activeChat.id;
+  }
+
+  activeChat.messages = dramaConversation;
+  activeChat.updatedAt = new Date().toISOString();
+
   localStorage.setItem(
-    "jhenDramaMemory",
-    JSON.stringify(dramaConversation)
+    "jhenChats",
+    JSON.stringify(dramaConversations)
   );
 }
 
 function loadDramaMemory() {
-  const saved = localStorage.getItem("jhenDramaMemory");
+  const savedChats = localStorage.getItem("jhenChats");
 
-  if (saved) {
+  if (savedChats) {
     try {
-      dramaConversation = JSON.parse(saved);
+      dramaConversations = JSON.parse(savedChats);
+
+      if (!Array.isArray(dramaConversations)) {
+        dramaConversations = [];
+      }
     } catch (error) {
-      dramaConversation = [];
+      dramaConversations = [];
+    }
+  } else {
+    dramaConversations = [];
+  }
+
+  // Restore old conversation if no new chats exist
+  if (dramaConversations.length === 0) {
+    const oldMemory = localStorage.getItem("jhenDramaMemory");
+
+    if (oldMemory) {
+      try {
+        const oldMessages = JSON.parse(oldMemory);
+
+        if (Array.isArray(oldMessages) && oldMessages.length > 0) {
+          dramaConversations.push({
+            id: "chat-" + Date.now(),
+            title: "Previous Conversation",
+            messages: oldMessages,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          });
+        }
+      } catch (error) {
+        // Keep an empty chat if old data is invalid
+      }
     }
   }
-    return dramaConversation;
+
+  // Create the first chat if needed
+  if (dramaConversations.length === 0) {
+    const firstChat = {
+      id: "chat-" + Date.now(),
+      title: "New Chat",
+      messages: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    dramaConversations.push(firstChat);
+  }
+
+  const latestChat =
+    dramaConversations[dramaConversations.length - 1];
+
+  activeDramaChatId = latestChat.id;
+  dramaConversation = latestChat.messages || [];
+
+  saveDramaMemory();
+
+  return dramaConversation;
 }
+
+function createNewDramaChat() {
+  saveDramaMemory();
+
+  const newChat = {
+    id: "chat-" + Date.now() + "-" +
+      Math.random().toString(36).slice(2, 7),
+    title: "New Chat",
+    messages: [],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+
+  dramaConversations.push(newChat);
+
+  activeDramaChatId = newChat.id;
+  dramaConversation = [];
+
+  saveDramaMemory();
+  restoreDramaChat();
+}
+
+function switchDramaChat(chatId) {
+  saveDramaMemory();
+
+  const selectedChat = dramaConversations.find(
+    chat => chat.id === chatId
+  );
+
+  if (!selectedChat) return;
+
+  activeDramaChatId = selectedChat.id;
+  dramaConversation = selectedChat.messages || [];
+
+  restoreDramaChat();
+}
+
 function restoreDramaChat() {
   const chat = document.getElementById("dramaChat");
 
-  dramaConversation = loadDramaMemory();
+  if (!chat) return;
+
+  chat.innerHTML = "";
+
+  // Welcome message
+  const welcome = document.createElement("div");
+  welcome.className = "ai-message";
+
+  const welcomeHeading = document.createElement("strong");
+  welcomeHeading.textContent = "✨ Jhen StoryLab AI";
+
+  const welcomeText = document.createElement("p");
+  welcomeText.textContent =
+    "Hello! Welcome to Jhen StoryLab! Tell me what kind of story you want to create. I can help you find story ideas, create drama series, and prepare content for TikTok, YouTube, Facebook, and more!";
+
+  welcome.append(welcomeHeading, welcomeText);
+  chat.appendChild(welcome);
 
   dramaConversation.forEach(message => {
     const bubble = document.createElement("div");
@@ -318,6 +447,9 @@ function restoreDramaChat() {
 
   chat.scrollTop = chat.scrollHeight;
 }
+
+
+
 
 
 function sendDramaMessage() {
@@ -735,6 +867,7 @@ function saveGeneratedStory() {
   alert("Your AI story has been saved to My Library! 🌸");
 }
 document.addEventListener("DOMContentLoaded", function() {
+  loadDramaMemory();
   restoreDramaChat();
 });
                 
