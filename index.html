@@ -100,7 +100,42 @@ footer {
   max-width: 85%;
   overflow-wrap: anywhere;
 }
- 
+ /* Chat History Design */
+
+.chat-controls {
+  margin-bottom: 18px;
+}
+
+.chat-controls button {
+  background: #b04478;
+  border-radius: 14px;
+  font-weight: bold;
+}
+
+.chat-history {
+  background: #ffffff;
+  border: 1px solid #f0c9dc;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+.chat-history h3 {
+  margin-top: 0;
+  color: #b04478;
+  font-size: 18px;
+}
+
+#chatHistoryList button {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#chatHistoryList button:not(:first-child) {
+  min-width: 42px;
+}
 </style>
 </head>
 <body>
